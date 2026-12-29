@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+indent_size = 4
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
+dotnet_diagnostic.IDE0005.severity = none
+
+# Application code without a synchronisation context.
+dotnet_diagnostic.CA2007.severity = none
+
+# Private signatures keep the interface type; the gain here is not measurable.
+dotnet_diagnostic.CA1859.severity = none
+
+[tests/**.cs]
+# Underscores separate the parts of a test name.
+dotnet_diagnostic.CA1707.severity = none

@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/eval/">
+    <Project Path="eval/RagStarter.Eval/RagStarter.Eval.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RagStarter.Api/RagStarter.Api.csproj" />
+    <Project Path="src/RagStarter/RagStarter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RagStarter.IntegrationTests/RagStarter.IntegrationTests.csproj" />
+    <Project Path="tests/RagStarter.TestSupport/RagStarter.TestSupport.csproj" />
+    <Project Path="tests/RagStarter.UnitTests/RagStarter.UnitTests.csproj" />
+  </Folder>
+</Solution>

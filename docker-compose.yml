@@ -1,0 +1,23 @@
+name: dotnet-rag-starter
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.6-pg16
+    environment:
+      POSTGRES_DB: rag
+      POSTGRES_USER: rag
+      # Local development only. The port is bound to the loopback interface.
+      POSTGRES_PASSWORD: ${RAG_DB_PASSWORD:-rag}
+    ports:
+      - "127.0.0.1:${RAG_DB_PORT:-54329}:5432"
+    volumes:
+      - rag-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h forces TCP: during first start the image runs a socket-only server.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rag -d rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  rag-data:
