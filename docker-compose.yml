@@ -2,7 +2,7 @@ name: dotnet-rag-starter
 
 services:
   postgres:
-    image: pgvector/pgvector:0.8.6-pg16
+    image: pgvector/pgvector:1.0.0-pg16
     environment:
       POSTGRES_DB: rag
       POSTGRES_USER: rag
